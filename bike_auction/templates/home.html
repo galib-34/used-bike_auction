@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <video autoplay muted loop class="hero-video">
+        <source src="{% static 'videos/hero.mp4' %}" type="video/mp4">
+    </video>
+
+    <div class="hero-overlay">
+        <h1>Bid. Win. Ride.</h1>
+        <p>Live bike auctions happening now</p>
+        <a href="#auctions" class="hero-btn">Explore Auctions</a>
+    </div>
+</section>
+
+<!-- AUCTIONS -->
+<section class="auction-section" id="auctions">
+    <h2>Live Auctions</h2>
+
+    <div class="auction-grid">
+        {% for auction in auctions %}
+        <div class="auction-card">
+            <h3>{{ auction.bike_title }}</h3>
+            <p>Price: ₹{{ auction.current_price }}</p>
+            <p>Status: {{ auction.get_status }}</p>
+            <a href="/auctions/{{ auction.id }}/">View Auction</a>
+        </div>
+        {% empty %}
+        <p>No auctions available.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

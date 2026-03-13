@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- 🔹 MAIN DASHBOARD WRAPPER -->
+<div class="dashboard">
+    <h3>My Bikes</h3>
+
+{% for bike in my_bikes %}
+    <div class="dashboard-card">
+        <h4>{{ bike.title }}</h4>
+
+        <a href="/auctions/create/?bike={{ bike.id }}">
+            Start Auction →
+        </a>
+    </div>
+{% empty %}
+    <div class="dashboard-card">
+        <p>You haven’t added any bikes yet.</p>
+        <a href="/bikes/add/">Add your first bike →</a>
+    </div>
+{% endfor %}
+
+    <h2>Dashboard</h2>
+    <p><strong>Username:</strong> {{ user.username }}</p>
+
+    <br>
+
+    <!-- 🔹 MY AUCTIONS SECTION -->
+    <h3>My Auctions</h3>
+
+    {% for auction in my_auctions %}
+        <div class="dashboard-card">
+            <h4>{{ auction.bike.title }}</h4>
+            <p>Status: {{ auction.get_status }}</p>
+            <p>Current Price: ₹ {{ auction.current_price }}</p>
+
+            {% if not auction.is_active and auction.winner %}
+                <p><strong>Winner:</strong> {{ auction.winner.username }}</p>
+            {% endif %}
+
+            <a href="/auctions/{{ auction.id }}/">View Auction →</a>
+        </div>
+    {% empty %}
+        <div class="dashboard-card">
+            <p>You haven’t created any auctions yet.</p>
+        </div>
+    {% endfor %}
+
+    <br>
+
+    <!-- 🔹 WON AUCTIONS SECTION -->
+    <h3>Auctions I Won</h3>
+
+    {% for auction in won_auctions %}
+        <div class="dashboard-card">
+            <h4>{{ auction.bike.title }}</h4>
+            <p>Final Price: ₹ {{ auction.current_price }}</p>
+            <a href="/auctions/{{ auction.id }}/">View Auction →</a>
+        </div>
+    {% empty %}
+        <div class="dashboard-card">
+            <p>You haven’t won any auctions yet.</p>
+        </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

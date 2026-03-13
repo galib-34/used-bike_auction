@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Bike Auction{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">BikeAuction</div>
+    <div class="nav-right">
+        <a href="/">Home</a>
+        {% if user.is_authenticated %}
+            <a href="/bikes/add/">Add Bike</a>
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/auctions/create/">Create</a>
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+            <a href="/register/">Register</a>
+        {% endif %}
+    </div>
+</nav>
+<div class="page-content">
+    {% block content %}{% endblock %}
+</div>
+
+
+</body>
+</html>

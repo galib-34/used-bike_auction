@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Auction Detail{% endblock %}
+
+{% block content %}
+
+<h2>{{ auction.bike.title }}</h2>
+
+<p><strong>Current Price:</strong> {{ auction.current_price }}</p>
+<p><strong>Status:</strong> {{ auction.get_status }}</p>
+<p><strong>Seller:</strong> {{ auction.seller.username }}</p>
+
+<hr>
+
+<h3>Bid History</h3>
+
+<ul>
+    {% for bid in bids %}
+        <li>
+            {{ bid.bidder }} bid {{ bid.amount }}
+            ({{ bid.created_at }})
+        </li>
+    {% empty %}
+        <li>No bids yet.</li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+{% if user.is_authenticated and auction.is_active %}
+<h3>Place a Bid</h3>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="number" name="amount" placeholder="Enter bid amount">
+    <button type="submit">Place Bid</button>
+</form>
+{% endif %}
+
+{% if not auction.is_active %}
+<p><strong>Auction ended.</strong></p>
+
+{% if auction.winner %}
+<p><strong>Winner:</strong> {{ auction.winner.username }}</p>
+{% endif %}
+{% endif %}
+
+<div class="auction-layout">
+
+    <div class="auction-info">
+        <h2>{{ auction.bike.title }}</h2>
+        <p class="price">₹ {{ auction.current_price }}</p>
+        <p>Status: {{ auction.get_status }}</p>
+    </div>
+
+    {% if user.is_authenticated and auction.is_active %}
+    <div class="bid-box">
+        <h3>Place Your Bid</h3>
+
+        {% if errors %}
+            <p class="error">{{ errors }}</p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="number" name="amount" required>
+            <button type="submit">Bid Now</button>
+        </form>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
